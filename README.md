@@ -1,6 +1,9 @@
 # Model Latency
 
-This repository is a lightweight reference for planning operation-level latency analysis across model families. It does not include profiler code yet; it only captures the components we intend to measure and the metadata needed to make results comparable.
+This repository is a lightweight reference for planning operation-level latency
+analysis across model families. It captures the components we intend to measure,
+the metadata needed to make results comparable, and now includes an initial
+synthetic profiler for SSM/recurrent LLMs.
 
 ## Shared Google Files
 
@@ -38,6 +41,7 @@ Component keys are written in a profiler-friendly style, such as `attn.matmul_qk
 | [SSM and Recurrent LLMs](docs/latency_components/ssm_recurrent_llms.md) | SSM latency profile for Mamba, Mamba-2, Hyena, Griffin/RecurrentGemma, and recurrent/state-space stacks. |
 | [Vision Transformers and ViTs](docs/latency_components/vision_transformers_vits.md) | Components for ViT-style image encoders and large vision models. |
 | [MoE and Sparse LLMs](docs/latency_components/moe_sparse_llms.md) | Sparse routing and expert components that can be layered onto several model families. |
+| [SSM/Recurrent Profiling Scripts](ssm-recurrent-llms/README.md) | Synthetic PyTorch profiler for Mamba, Mamba-2, Hyena, and recurrent-style LLMs. |
 
 ## How To Read This Repo
 
