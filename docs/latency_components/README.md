@@ -8,7 +8,7 @@ This folder contains Markdown references for the model types in the latency stud
 |---|---|
 | [Transformer LLMs](./transformer_llms.md) | Dense decoder-only Transformer baselines and common open LLM families. |
 | [Linear Attention LLMs](./linear_attention_llms.md) | Linear, retention, DeltaNet, RWKV, and other efficient-attention LLMs. |
-| [SSM and Recurrent LLMs](./ssm_recurrent_llms.md) | Mamba, Mamba-2, Hyena, Griffin/RecurrentGemma, and hybrid SSM stacks. |
+| [SSM and Recurrent LLMs](./ssm_recurrent_llms.md) | Full latency profile for Mamba, Mamba-2, Hyena, Griffin/RecurrentGemma, and hybrid SSM stacks. |
 | [Vision Transformers and ViTs](./vision_transformers_vits.md) | ViT-style image encoders and related large vision models. |
 | [MoE and Sparse LLMs](./moe_sparse_llms.md) | Sparse routing and expert components used by several LLM families. |
 

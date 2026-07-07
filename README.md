@@ -35,7 +35,7 @@ Component keys are written in a profiler-friendly style, such as `attn.matmul_qk
 | [Latency Components Index](docs/latency_components/README.md) | Entry point for all component lists. |
 | [Transformer LLMs](docs/latency_components/transformer_llms.md) | Components for dense decoder-only Transformer models. |
 | [Linear Attention LLMs](docs/latency_components/linear_attention_llms.md) | Components for linear, retention, DeltaNet, RWKV, and related efficient-attention models. |
-| [SSM and Recurrent LLMs](docs/latency_components/ssm_recurrent_llms.md) | Components for Mamba, Mamba-2, Hyena, Griffin/RecurrentGemma, and recurrent/state-space stacks. |
+| [SSM and Recurrent LLMs](docs/latency_components/ssm_recurrent_llms.md) | SSM latency profile for Mamba, Mamba-2, Hyena, Griffin/RecurrentGemma, and recurrent/state-space stacks. |
 | [Vision Transformers and ViTs](docs/latency_components/vision_transformers_vits.md) | Components for ViT-style image encoders and large vision models. |
 | [MoE and Sparse LLMs](docs/latency_components/moe_sparse_llms.md) | Sparse routing and expert components that can be layered onto several model families. |
 
