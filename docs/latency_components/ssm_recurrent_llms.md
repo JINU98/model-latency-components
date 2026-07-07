@@ -4,7 +4,7 @@
 
 We use this profile for state-space and recurrent sequence models such as
 Mamba, Mamba-2, Falcon Mamba, Codestral Mamba, Jamba, RecurrentGemma/Griffin,
-Zamba, StripedHyena, Hyena, H3, S4, S5, BlackMamba, and related hybrid stacks.
+Zamba, H3, S4, S5, BlackMamba, and related hybrid stacks.
 
 The goal is to measure the latency contribution of the recurrent/state-space
 mixing path separately from embeddings, normalization, FFN layers, hybrid
@@ -36,7 +36,7 @@ different from dense Transformer attention.
 
 | Component key | Component | What to time |
 |---|---|---|
-| `block.norm1` | Pre-mixer norm | RMSNorm/LayerNorm before the SSM, recurrent, Hyena, or hybrid mixer. |
+| `block.norm1` | Pre-mixer norm | RMSNorm/LayerNorm before the SSM, recurrent, or hybrid mixer. |
 | `block.norm2` | Pre-FFN norm | RMSNorm/LayerNorm before the optional FFN or gated MLP. |
 | `block.residual_add` | Residual add | Residual addition around the mixer and FFN paths. |
 | `block.layer_dispatch` | Hybrid layer dispatch | Conditional overhead when the model switches between SSM, attention, recurrent, and FFN-only layer types. |
@@ -68,19 +68,6 @@ different from dense Transformer attention.
 | `ssm.ssd_state_passing` | SSD state passing | Cross-chunk state propagation. |
 | `ssm.ssd_state_update` | SSD decode update | One-token SSD state update during decode. |
 | `ssm.ssd_combine` | SSD combine | Combine chunk outputs, states, and gates into the final mixer output. |
-
-## Hyena / Long-Convolution Components
-
-| Component key | Component | What to time |
-|---|---|---|
-| `hyena.in_projection` | Hyena input projection | Projection into Hyena order/channel branches. |
-| `hyena.short_conv` | Short convolution | Local convolution or short filter path. |
-| `hyena.filter_generation` | Filter generation | Generate implicit long-convolution filters. |
-| `hyena.fft_forward` | FFT forward | FFT transform of sequence/filter tensors. |
-| `hyena.long_conv` | Long convolution | Long convolution or frequency-domain multiply. |
-| `hyena.fft_inverse` | FFT inverse | Transform long-convolution result back to sequence domain. |
-| `hyena.gate_multiply` | Hyena gate/product | Multiplicative gating across Hyena branches. |
-| `hyena.out_projection` | Output projection | Projection back to hidden size. |
 
 ## Recurrent / Gated-Recurrent Components
 
@@ -130,7 +117,7 @@ an FFN path.
 | Field | Notes |
 |---|---|
 | `model_name` | Exact model/checkpoint or synthetic shape name. |
-| `ssm_family` | Mamba, Mamba-2/SSD, Hyena, S4/S5, Griffin, Jamba, Zamba, or other family. |
+| `ssm_family` | Mamba, Mamba-2/SSD, S4/S5, Griffin, Jamba, Zamba, or other family. |
 | `num_layers` | Needed to normalize per-layer totals. |
 | `num_ssm_layers` | Count of SSM/recurrent mixer layers. |
 | `num_attention_layers` | Count of hybrid attention layers, if any. |

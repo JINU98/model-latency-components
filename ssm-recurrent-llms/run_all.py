@@ -17,7 +17,7 @@ def main() -> None:
         sys.executable,
         "run_and_plot.py",
         "--families",
-        "mamba,mamba2,hyena,recurrent",
+        "mamba,mamba2,recurrent",
         "--preset",
         args.preset,
         "--device",

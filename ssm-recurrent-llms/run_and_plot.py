@@ -105,7 +105,7 @@ def run_decode(args, family: str, shape, seq_len: int, device, dtype, torch):
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Profile synthetic SSM/recurrent LLM latency by component.")
-    parser.add_argument("--families", default="mamba,mamba2,hyena,recurrent")
+    parser.add_argument("--families", default="mamba,mamba2,recurrent")
     parser.add_argument("--shape-names", default=None, help=f"Comma-separated shapes. Available: {','.join(MODEL_SHAPES)}")
     parser.add_argument("--preset", choices=SEQ_LEN_PRESETS, default="quick")
     parser.add_argument("--seq-lens", default=None)

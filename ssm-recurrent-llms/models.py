@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import math
 from typing import Any
 
 from config import SSMShape
@@ -194,54 +193,6 @@ class Mamba2Block(nn.Module):
             return residual + y, next_state
 
 
-class HyenaBlock(nn.Module):
-    def __init__(self, shape: SSMShape, recorder: LatencyRecorder) -> None:
-        super().__init__()
-        self.shape = shape
-        self.recorder = recorder
-        self.norm1 = nn.LayerNorm(shape.d_model)
-        self.in_proj = nn.Linear(shape.d_model, 2 * shape.d_inner, bias=False)
-        self.short_conv = nn.Conv1d(shape.d_inner, shape.d_inner, kernel_size=shape.conv_kernel_size, groups=shape.d_inner, padding=shape.conv_kernel_size - 1)
-        self.out_proj = nn.Linear(shape.d_inner, shape.d_model, bias=False)
-        self.filter_scale = nn.Parameter(torch.randn(shape.d_inner) * 0.02)
-
-    def forward(self, x, state=None):
-        residual = x
-        with self.recorder.record("block.norm1"):
-            x = self.norm1(x)
-        batch_size, seq_len, _ = x.shape
-        with self.recorder.record("hyena.in_projection"):
-            hidden, gate = self.in_proj(x).chunk(2, dim=-1)
-        with self.recorder.record("hyena.short_conv"):
-            hidden = self.short_conv(hidden.transpose(1, 2))[..., :seq_len].transpose(1, 2)
-        if seq_len == 1:
-            with self.recorder.record("recurrent.state_read"):
-                prev = state if state is not None else torch.zeros_like(hidden[:, 0])
-            with self.recorder.record("recurrent.state_update"):
-                y = (0.9 * prev + hidden[:, 0]).unsqueeze(1)
-            with self.recorder.record("recurrent.state_write"):
-                next_state = y[:, 0].detach()
-        else:
-            fft_len = 2 ** math.ceil(math.log2(max(2 * seq_len, 2)))
-            with self.recorder.record("hyena.filter_generation"):
-                t = torch.arange(seq_len, device=x.device, dtype=hidden.dtype)
-                filt = torch.exp(-t / max(seq_len, 1))[None, :, None] * self.filter_scale[None, None, :]
-            with self.recorder.record("hyena.fft_forward"):
-                hidden_f = torch.fft.rfft(hidden.float(), n=fft_len, dim=1)
-                filt_f = torch.fft.rfft(filt.float(), n=fft_len, dim=1)
-            with self.recorder.record("hyena.long_conv"):
-                y_f = hidden_f * filt_f
-            with self.recorder.record("hyena.fft_inverse"):
-                y = torch.fft.irfft(y_f, n=fft_len, dim=1)[:, :seq_len].to(hidden.dtype)
-            next_state = y[:, -1].detach()
-        with self.recorder.record("hyena.gate_multiply"):
-            y = y * F.silu(gate)
-        with self.recorder.record("hyena.out_projection"):
-            y = self.out_proj(y)
-        with self.recorder.record("block.residual_add"):
-            return residual + y, next_state
-
-
 class RecurrentBlock(nn.Module):
     def __init__(self, shape: SSMShape, recorder: LatencyRecorder) -> None:
         super().__init__()
@@ -296,8 +247,6 @@ class SyntheticSSMLM(nn.Module):
             block_factory = lambda: MambaBlock(shape, recorder, use_ffn=False)
         elif family == "mamba2":
             block_factory = lambda: Mamba2Block(shape, recorder)
-        elif family == "hyena":
-            block_factory = lambda: HyenaBlock(shape, recorder)
         elif family == "recurrent":
             block_factory = lambda: RecurrentBlock(shape, recorder)
         else:

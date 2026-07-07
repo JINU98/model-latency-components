@@ -21,14 +21,12 @@ MODEL_SHAPES: dict[str, SSMShape] = {
     "mamba_130m_like": SSMShape("mamba_130m_like", 768, 24, 1536, 16, conv_kernel_size=4, chunk_size=128),
     "mamba_370m_like": SSMShape("mamba_370m_like", 1024, 48, 2048, 16, conv_kernel_size=4, chunk_size=128),
     "mamba2_780m_like": SSMShape("mamba2_780m_like", 1536, 48, 3072, 64, conv_kernel_size=4, chunk_size=128),
-    "hyena_small_like": SSMShape("hyena_small_like", 768, 24, 1536, 16, conv_kernel_size=3, chunk_size=256),
     "griffin_recurrent_like": SSMShape("griffin_recurrent_like", 1024, 24, 2048, 128, conv_kernel_size=4, chunk_size=128),
 }
 
 FAMILY_DEFAULT_SHAPES = {
     "mamba": "mamba_130m_like",
     "mamba2": "mamba2_780m_like",
-    "hyena": "hyena_small_like",
     "recurrent": "griffin_recurrent_like",
 }
 

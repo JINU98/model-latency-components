@@ -63,14 +63,6 @@ COMPONENT_NAMES = {
     "ssm.ssd_state_passing": "SSD State Passing",
     "ssm.ssd_state_update": "SSD Decode Update",
     "ssm.ssd_combine": "SSD Combine",
-    "hyena.in_projection": "Hyena Input Projection",
-    "hyena.short_conv": "Hyena Short Conv",
-    "hyena.filter_generation": "Hyena Filter Generation",
-    "hyena.fft_forward": "FFT Forward",
-    "hyena.long_conv": "Long Conv",
-    "hyena.fft_inverse": "FFT Inverse",
-    "hyena.gate_multiply": "Hyena Gate/Product",
-    "hyena.out_projection": "Hyena Output Projection",
     "recurrent.in_projection": "Recurrent Input Projection",
     "recurrent.gate_projection": "Recurrent Gate Projection",
     "recurrent.state_update": "Recurrent State Update",
@@ -90,8 +82,6 @@ def component_name(key: str) -> str:
 def component_group(key: str) -> str:
     if key.startswith("ssm."):
         return "ssm"
-    if key.startswith("hyena."):
-        return "hyena"
     if key.startswith("recurrent."):
         return "recurrent"
     if key.startswith("ff."):

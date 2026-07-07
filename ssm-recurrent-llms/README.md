@@ -15,7 +15,6 @@ hooks into a specific model implementation.
 |---|---|---|
 | `mamba` | Mamba-style selective SSM block | input projection, depthwise conv, parameter projection, delta projection, selective scan, decode state update, gate, output projection |
 | `mamba2` | Mamba-2/SSD-style block | SSD projection, chunk scan, state passing, SSD decode update, combine, output projection |
-| `hyena` | Hyena-style long-convolution block | short conv, filter generation, FFT forward/inverse, long convolution, gate, output projection |
 | `recurrent` | gated recurrent block | recurrent projections, gate projection, state update, state read/write, output projection |
 
 ## Quick Smoke Test
